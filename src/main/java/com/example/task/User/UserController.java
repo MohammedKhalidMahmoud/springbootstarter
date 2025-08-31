@@ -49,9 +49,12 @@ public class UserController {
         }
 }
 
-    @PostMapping("/login")
-public ResponseEntity<ApiResponse<UserDTO>> login(@RequestBody User user) {
-    ApiResponse<UserDTO> response = userService.login(user.getEmail(), user.getPassword());
+@PostMapping("/login")
+public ResponseEntity<ApiResponse<LoginResponse>> login(@RequestBody User user) {
+    ApiResponse<LoginResponse> response = userService.login(
+        user.getEmail(), 
+        user.getPassword()
+    );
     
     if (response.isSuccess()) {
         return ResponseEntity.ok(response);
